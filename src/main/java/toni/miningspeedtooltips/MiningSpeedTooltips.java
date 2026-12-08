@@ -1,7 +1,6 @@
 package toni.miningspeedtooltips;
 
 import toni.miningspeedtooltips.platform.Platform;
-import toni.miningspeedtooltips.playtest.PlaytestBoot;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +18,6 @@ public final class MiningSpeedTooltips {
 
     public static void init(Platform platform) {
         Platform.set(platform);
-        PlaytestBoot.init();
         LOG.info("{} loaded on {}", NAME, platform.loader());
     }
 }
