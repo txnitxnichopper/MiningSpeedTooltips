@@ -1,0 +1,22 @@
+# Tools say their mining speed in the tooltip, with Efficiency counted; swords and other items do not.
+
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 0
+slot 1
+cmd item replace entity @a weapon.mainhand with minecraft:diamond_pickaxe
+wait 20
+java mod_loaded
+java held_tooltip 8
+cmd enchant @a minecraft:efficiency 3
+wait 20
+java held_tooltip 18
+cmd item replace entity @a weapon.mainhand with minecraft:wooden_shovel
+wait 20
+java held_tooltip 2
+cmd item replace entity @a weapon.mainhand with minecraft:iron_sword
+wait 20
+java held_tooltip none
+cmd item replace entity @a weapon.mainhand with minecraft:stick
+wait 20
+java held_tooltip none
+logged director_ran /\[playtest\] finished/

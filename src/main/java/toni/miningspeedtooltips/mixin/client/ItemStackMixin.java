@@ -1,0 +1,40 @@
+package toni.miningspeedtooltips.mixin.client;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import toni.miningspeedtooltips.MiningSpeed;
+import toni.miningspeedtooltips.platform.Platform;
+
+import java.util.List;
+
+/** Adds the mining speed as the last line of a tool's tooltip. */
+@Mixin(ItemStack.class)
+public class ItemStackMixin {
+    @Inject(method = "getTooltipLines", at = @At("RETURN"))
+    private void miningspeedtooltips$addSpeed(CallbackInfoReturnable<List<Component>> cir) {
+        List<Component> lines = cir.getReturnValue();
+        // an empty list is a hidden tooltip (and cannot be added to)
+        if (lines == null || lines.isEmpty())
+            return;
+
+        //? if <1.21 {
+        /*// Quark shows the speed in its own row of icons (Forge): the line is then only added while shift is held
+        if (Platform.get().isModLoaded("quark") && !net.minecraft.client.gui.screens.Screen.hasShiftDown())
+            return;
+        *///?}
+
+        Component line = MiningSpeed.tooltipLine((ItemStack) (Object) this);
+        if (line == null)
+            return;
+
+        try {
+            lines.add(line);
+        } catch (UnsupportedOperationException ignored) {
+            // another mod returned a list that cannot be changed
+        }
+    }
+}
