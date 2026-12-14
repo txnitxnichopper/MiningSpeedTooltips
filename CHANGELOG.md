@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Show mining speed in Quark's tooltip icons on NeoForge 1.21.1
+
 ## 2.0.0
 
 - Modernize on new template

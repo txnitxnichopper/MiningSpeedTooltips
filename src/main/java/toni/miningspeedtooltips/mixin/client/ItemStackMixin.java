@@ -21,9 +21,9 @@ public class ItemStackMixin {
         if (lines == null || lines.isEmpty())
             return;
 
-        //? if <1.21 {
-        /*// Quark shows the speed in its own row of icons (Forge): the line is then only added while shift is held
-        if (Platform.get().isModLoaded("quark") && !net.minecraft.client.gui.screens.Screen.hasShiftDown())
+        //? if forge || neoforge && <26.1 {
+        /*// Quark shows the speed in its own row of icons: the line is then only added while shift is held
+        if (Platform.get().isModLoaded("quark") && toni.miningspeedtooltips.compat.QuarkCompat.showsRow((ItemStack) (Object) this))
             return;
         *///?}
 

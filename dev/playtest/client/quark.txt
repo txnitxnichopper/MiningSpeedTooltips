@@ -1,0 +1,15 @@
+# Quark's row of attribute icons gets the mining speed, and the text line is left out. Not in a tier: add Quark and
+# Zeta (deps.compile_mods of 1.20.1-forge and 1.21.1-neoforge) to the target's deps.dev_mods for the run, and take them
+# out again. Look at the screenshot: the speed is the last icon of each tool's row, with an arrow up for the netherite
+# pickaxe and down for the stone one, and the sword has none.
+
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 0
+slot 1
+cmd item replace entity @a weapon.mainhand with minecraft:diamond_pickaxe
+wait 20
+java mod_loaded
+java quark_row
+wait 10
+shot row
+logged director_ran /\[playtest\] finished/
