@@ -9,6 +9,23 @@ public final class Checks implements CheckSet {
     @Override
     public void register() {
         // held_tooltip <speed|none>: the speed of the tool in the player's hand, and that its real tooltip says so
+        // advanced_order: with advanced tooltips (F3+H) the speed comes before the item id
+        ol1v3.comparator.api.Checks.register("advanced_order", () -> {
+            var minecraft = net.minecraft.client.Minecraft.getInstance();
+            var stack = minecraft.player.getMainHandItem();
+            boolean before = minecraft.options.advancedItemTooltips;
+            minecraft.options.advancedItemTooltips = true;
+            var lines = net.minecraft.client.gui.screens.Screen.getTooltipFromItem(minecraft, stack);
+            minecraft.options.advancedItemTooltips = before;
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            int speedAt = -1, idAt = -1;
+            for (int i = 0; i < lines.size(); i++) {
+                String text = lines.get(i).getString();
+                if (text.endsWith("Mining Speed")) speedAt = i;
+                if (text.equals(id)) idAt = i;
+            }
+            return ol1v3.comparator.api.Checks.result(speedAt >= 0 && idAt > speedAt, "speed line " + speedAt + ", id line " + idAt);
+        });
         ol1v3.comparator.api.Checks.registerWithArgument("held_tooltip", expected -> {
             var minecraft = net.minecraft.client.Minecraft.getInstance();
             var stack = minecraft.player.getMainHandItem();

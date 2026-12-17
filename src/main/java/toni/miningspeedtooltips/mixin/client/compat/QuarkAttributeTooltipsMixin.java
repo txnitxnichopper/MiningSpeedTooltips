@@ -31,11 +31,22 @@ public class QuarkAttributeTooltipsMixin {
     @Shadow(remap = false) @Final private ItemStack stack;
 
     //? if forge {
+    // Quark ends the row with a "[+]" when an attribute has no icon: the speed goes after it
+    @org.spongepowered.asm.mixin.Unique private boolean miningspeedtooltips$plusDrawn;
+
+    @Inject(method = "renderImage", require = 0,
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Ljava/lang/String;IIIZ)I"))
+    private void miningspeedtooltips$plus(Font font, int tooltipX, int tooltipY, GuiGraphics guiGraphics, CallbackInfo ci) {
+        miningspeedtooltips$plusDrawn = true;
+    }
+
     @Inject(method = "renderImage", require = 0, locals = LocalCapture.CAPTURE_FAILSOFT,
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     private void miningspeedtooltips$draw(Font font, int tooltipX, int tooltipY, GuiGraphics guiGraphics, CallbackInfo ci,
                                           PoseStack pose, Minecraft mc, int y, AttributeSlot primarySlot, boolean showSlots, int x) {
-        QuarkCompat.onTooltip(stack, font, x, tooltipY, guiGraphics);
+        int plus = miningspeedtooltips$plusDrawn ? font.width("[+]") + 4 : 0;
+        miningspeedtooltips$plusDrawn = false;
+        QuarkCompat.onTooltip(stack, font, x + plus, tooltipY, guiGraphics);
     }
     //?} else {
     // one row per equipment slot: rowEnd and nextY are where the last row ended and where the next one would start

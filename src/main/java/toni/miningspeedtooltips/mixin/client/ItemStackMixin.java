@@ -32,6 +32,14 @@ public class ItemStackMixin {
             return;
 
         try {
+            // with advanced tooltips (F3+H) the item id and what follows it stay last
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(((ItemStack) (Object) this).getItem()).toString();
+            for (int i = lines.size() - 1; i > 0; i--) {
+                if (lines.get(i).getString().equals(id)) {
+                    lines.add(i, line);
+                    return;
+                }
+            }
             lines.add(line);
         } catch (UnsupportedOperationException ignored) {
             // another mod returned a list that cannot be changed

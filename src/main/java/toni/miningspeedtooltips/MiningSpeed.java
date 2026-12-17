@@ -59,8 +59,19 @@ public final class MiningSpeed {
         return 0;
     }
     //?} else {
-    /*private static float base(ItemStack stack) {
-        return stack.getItem() instanceof DiggerItem item ? item.getTier().getSpeed() : 0f;
+    /*// what the tool really mines at: tools that change getDestroySpeed (Advanced Netherite) are not the tier's speed
+    private static final net.minecraft.world.level.block.state.BlockState[] SAMPLES = {
+        net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(),
+        net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState(), net.minecraft.world.level.block.Blocks.HAY_BLOCK.defaultBlockState()};
+
+    private static float base(ItemStack stack) {
+        if (!(stack.getItem() instanceof DiggerItem item))
+            return 0f;
+
+        float speed = 0f;
+        for (var state : SAMPLES)
+            speed = Math.max(speed, item.getDestroySpeed(stack, state));
+        return speed > 1f ? speed : item.getTier().getSpeed();
     }
 
     private static int efficiency(ItemStack stack) {

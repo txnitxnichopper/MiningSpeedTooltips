@@ -10,6 +10,7 @@ java held_tooltip 8
 cmd enchant @a minecraft:efficiency 3
 wait 20
 java held_tooltip 18
+java advanced_order
 cmd item replace entity @a weapon.mainhand with minecraft:wooden_shovel
 wait 20
 java held_tooltip 2

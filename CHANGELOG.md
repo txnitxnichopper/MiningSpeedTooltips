@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+- The speed stays above the item id and tags with advanced tooltips (F3+H)
+- Tools that change their own mining speed, like Advanced Netherite, show it correctly on 1.20.1
+- With Quark, the speed icon no longer covers the [+] of attributes without an icon
+
 ## 2.0.1
 
 - Show mining speed in Quark's tooltip icons on NeoForge 1.21.1
