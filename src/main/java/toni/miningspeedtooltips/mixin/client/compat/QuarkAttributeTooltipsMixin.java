@@ -20,7 +20,8 @@ import vazkii.quark.content.client.resources.AttributeSlot;
 import vazkii.quark.content.client.tooltip.AttributeTooltips;
 import toni.miningspeedtooltips.compat.QuarkCompat;
 
-// Quark on Forge 1.19.2 (before that its row is a different one, and the text line stays): the mining speed goes at the end of its row of attribute icons. Skipped without Quark.
+// Quark on Forge 1.19.2: the mining speed goes at the end of its row of attribute icons. Skipped without Quark.
+// Older Quark versions draw their row in another way: there the text line stays.
 @Pseudo
 @Mixin(AttributeTooltips.AttributeComponent.class)
 public class QuarkAttributeTooltipsMixin {
@@ -38,7 +39,7 @@ public class QuarkAttributeTooltipsMixin {
     @Inject(method = "renderImage", require = 0, locals = LocalCapture.CAPTURE_FAILSOFT,
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     private void miningspeedtooltips$draw(Font font, int tooltipX, int tooltipY, PoseStack poseStack, ItemRenderer itemRenderer, int z, CallbackInfo ci,
-                                          PoseStack pose, Minecraft mc, int y, AttributeSlot primarySlot, boolean showSlots, int x) {
+                                          Minecraft mc, int y, AttributeSlot primarySlot, boolean showSlots, int x) {
         int plus = miningspeedtooltips$plusDrawn ? font.width("[+]") + 4 : 0;
         miningspeedtooltips$plusDrawn = false;
         QuarkCompat.onTooltip(stack, font, x + plus, tooltipY, new GuiGraphics(poseStack));
