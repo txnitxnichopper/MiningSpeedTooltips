@@ -15,7 +15,7 @@ public final class Checks implements CheckSet {
             var stack = minecraft.player.getMainHandItem();
             boolean before = minecraft.options.advancedItemTooltips;
             minecraft.options.advancedItemTooltips = true;
-            var lines = net.minecraft.client.gui.screens.Screen.getTooltipFromItem(minecraft, stack);
+            var lines = lines(minecraft, stack);
             minecraft.options.advancedItemTooltips = before;
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
             int speedAt = -1, idAt = -1;
@@ -31,7 +31,7 @@ public final class Checks implements CheckSet {
             var stack = minecraft.player.getMainHandItem();
             float speed = MiningSpeed.of(stack);
             String shown = "none";
-            for (var line : net.minecraft.client.gui.screens.Screen.getTooltipFromItem(minecraft, stack)) {
+            for (var line : lines(minecraft, stack)) {
                 String text = line.getString();
                 if (text.endsWith("Mining Speed"))
                     shown = text.replace("Mining Speed", "").trim();
@@ -41,10 +41,16 @@ public final class Checks implements CheckSet {
             return ol1v3.comparator.api.Checks.result(ok, stack + ": speed " + speed + ", tooltip says " + shown);
         });
 
-        //? if forge {
+        //? if forge && >=1.19 {
         /*// quark_row: opens a screen with the tooltips of the held tool, a better and a worse one and a sword; with Quark
         // installed the speed is no text line
         ol1v3.comparator.api.Checks.register("quark_row", () -> QuarkChecks.row());
 *///?}
+    }
+
+    // before 1.20 the screen's own getTooltipFromItem is no static method: these are the lines it asks for
+    static java.util.List<net.minecraft.network.chat.Component> lines(net.minecraft.client.Minecraft minecraft, net.minecraft.world.item.ItemStack stack) {
+        return stack.getTooltipLines(minecraft.player, minecraft.options.advancedItemTooltips
+            ? net.minecraft.world.item.TooltipFlag.Default.ADVANCED : net.minecraft.world.item.TooltipFlag.Default.NORMAL);
     }
 }

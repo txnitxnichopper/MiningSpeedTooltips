@@ -1,6 +1,6 @@
 package toni.miningspeedtooltips.compat;
 
-//? if forge {
+//? if forge && >=1.19 {
 /*import com.mojang.datafixers.util.Either;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -12,13 +12,13 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import org.violetmoon.quark.base.QuarkClient;
-import org.violetmoon.quark.content.client.module.ImprovedTooltipsModule;
-import org.violetmoon.quark.content.client.tooltip.AttributeTooltips;
+import vazkii.arl.util.ClientTicker;
+import vazkii.quark.content.client.module.ImprovedTooltipsModule;
+import vazkii.quark.content.client.tooltip.AttributeTooltips;
 import toni.miningspeedtooltips.MiningSpeed;
 
-import static org.violetmoon.quark.content.client.tooltip.AttributeTooltips.TEXTURE_DOWNGRADE;
-import static org.violetmoon.quark.content.client.tooltip.AttributeTooltips.TEXTURE_UPGRADE;
+import static vazkii.quark.content.client.tooltip.AttributeTooltips.TEXTURE_DOWNGRADE;
+import static vazkii.quark.content.client.tooltip.AttributeTooltips.TEXTURE_UPGRADE;
 
 // Quark's Improved Tooltips draw a row of attribute icons: the mining speed is added to it, with Quark's own
 // better / worse arrow compared to the tool in the main hand. Only loaded when Quark is installed.
@@ -36,7 +36,7 @@ public class QuarkCompat {
     }
 
     private static float ticks() {
-        return QuarkClient.ticker.total;
+        return ClientTicker.total;
     }
 
     public static void onTooltip(ItemStack stack, Font font, int x, int y, GuiGraphics graphics) {

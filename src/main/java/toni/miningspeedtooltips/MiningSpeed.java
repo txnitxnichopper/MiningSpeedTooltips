@@ -20,7 +20,11 @@ public final class MiningSpeed {
     /** Whether this is a line made by {@link #tooltipLine}. */
     public static boolean isTooltipLine(Object text) {
         return text instanceof Component line && line.getSiblings().size() == 1
+            //? if >=1.19 {
             && line.getSiblings().get(0).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents contents
+            //?} else {
+            /*&& line.getSiblings().get(0) instanceof net.minecraft.network.chat.TranslatableComponent contents
+            *///?}
             && contents.getKey().equals(LINE_KEY);
     }
 

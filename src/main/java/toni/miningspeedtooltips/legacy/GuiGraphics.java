@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
  * so drawing code stays as it is. The game itself still calls render(PoseStack, ...): wrap it there with
  * {@code new GuiGraphics(poseStack)}.
  */
-public final class GuiGraphics extends GuiComponent {
+public final class GuiGraphics {
     private static final Deque<int[]> SCISSORS = new ArrayDeque<>();
     private final Minecraft minecraft = Minecraft.getInstance();
     private final PoseStack pose;
@@ -88,7 +88,11 @@ public final class GuiGraphics extends GuiComponent {
     }
 
     public void fillGradient(int x1, int y1, int x2, int y2, int from, int to) {
-        super.fillGradient(pose, x1, y1, x2, y2, from, to);
+        new GuiComponent() { // it is protected and no static method in these versions
+            void draw() {
+                fillGradient(pose, x1, y1, x2, y2, from, to);
+            }
+        }.draw();
     }
 
     // --- text ---
