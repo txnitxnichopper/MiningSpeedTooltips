@@ -7,11 +7,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import toni.miningspeedtooltips.MiningSpeed;
-import toni.miningspeedtooltips.platform.Platform;
 
 import java.util.List;
 
-/** Adds the mining speed as the last line of a tool's tooltip. */
+/** Adds the mining speed as the last line of a tool's tooltip (taken out again where Quark shows it as an icon, see QuarkMakeTooltipMixin). */
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
     @Inject(method = "getTooltipLines", at = @At("RETURN"))
@@ -20,12 +19,6 @@ public class ItemStackMixin {
         // an empty list is a hidden tooltip (and cannot be added to)
         if (lines == null || lines.isEmpty())
             return;
-
-        //? if forge || neoforge && <26.1 {
-        /*// Quark shows the speed in its own row of icons: the line is then only added while shift is held
-        if (Platform.get().isModLoaded("quark") && toni.miningspeedtooltips.compat.QuarkCompat.showsRow((ItemStack) (Object) this))
-            return;
-        *///?}
 
         Component line = MiningSpeed.tooltipLine((ItemStack) (Object) this);
         if (line == null)

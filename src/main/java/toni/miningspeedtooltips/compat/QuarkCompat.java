@@ -1,13 +1,16 @@
 package toni.miningspeedtooltips.compat;
 
 //? if forge || neoforge && <26.1 {
-/*import net.minecraft.ChatFormatting;
+/*import com.mojang.datafixers.util.Either;
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 //? if forge {
 import org.violetmoon.quark.base.QuarkClient;
@@ -15,6 +18,7 @@ import org.violetmoon.quark.base.QuarkClient;
 import org.violetmoon.quark.catnip.animation.AnimationTickHolder;
 //?}
 import org.violetmoon.quark.content.client.module.ImprovedTooltipsModule;
+import org.violetmoon.quark.content.client.tooltip.AttributeTooltips;
 import toni.miningspeedtooltips.MiningSpeed;
 
 import static org.violetmoon.quark.content.client.tooltip.AttributeTooltips.TEXTURE_DOWNGRADE;
@@ -23,14 +27,17 @@ import static org.violetmoon.quark.content.client.tooltip.AttributeTooltips.TEXT
 // Quark's Improved Tooltips draw a row of attribute icons: the mining speed is added to it, with Quark's own
 // better / worse arrow compared to the tool in the main hand. Only loaded when Quark is installed.
 public class QuarkCompat {
-    // Whether Quark draws its row of icons for this item now, so that the speed needs no line of its own.
-    public static boolean showsRow(ItemStack stack) {
-        if (!ImprovedTooltipsModule.staticEnabled || !ImprovedTooltipsModule.attributeTooltips || Screen.hasShiftDown())
-            return false;
+    // Quark has added its row of icons to this tooltip, if it is going to: the speed is then in the row and needs no line
+    // of its own. Looks at the tooltip itself, not at Quark's settings, so the two can never disagree.
+    public static void dropLine(ItemStack stack, List<Either<FormattedText, TooltipComponent>> elements) {
+        if (hasRoom(stack) && elements.stream().anyMatch(e -> e.right().filter(AttributeTooltips.AttributeComponent.class::isInstance).isPresent()))
+            elements.removeIf(e -> e.left().filter(MiningSpeed::isTooltipLine).isPresent());
+    }
 
+    // Quark also adds its row to items that hide their attributes, but gives it no height there: the text line stays.
+    private static boolean hasRoom(ItemStack stack) {
         //? if >=1.21 {
-        var modifiers = stack.getAttributeModifiers();
-        return modifiers.showInTooltip() && !modifiers.modifiers().isEmpty();
+        return stack.getAttributeModifiers().showInTooltip();
         //?} else {
         return true;
         //?}
@@ -46,7 +53,7 @@ public class QuarkCompat {
 
     public static void onTooltip(ItemStack stack, Font font, int x, int y, GuiGraphics graphics) {
         float speed = MiningSpeed.of(stack);
-        if (speed <= 0f)
+        if (speed <= 0f || !hasRoom(stack))
             return;
 
         String value = MiningSpeed.format(speed);
@@ -80,7 +87,7 @@ public class QuarkCompat {
 
     public static int getWidth(Font font, ItemStack stack) {
         float speed = MiningSpeed.of(stack);
-        return speed <= 0f ? 0 : font.width(MiningSpeed.format(speed)) + 10 + 8;
+        return speed <= 0f || !hasRoom(stack) ? 0 : font.width(MiningSpeed.format(speed)) + 10 + 8;
     }
 }
 *///?}

@@ -54,8 +54,7 @@ public class QuarkAttributeTooltipsMixin {
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     private void miningspeedtooltips$draw(Font font, int tooltipX, int tooltipY, GuiGraphics guiGraphics, CallbackInfo ci,
                                           PoseStack pose, Minecraft mc, Player player, ItemAttributeModifiers modifiers, int rowEnd, int nextY) {
-        if (QuarkCompat.showsRow(stack))
-            QuarkCompat.onTooltip(stack, font, rowEnd, nextY - 9, guiGraphics);
+        QuarkCompat.onTooltip(stack, font, rowEnd, nextY - 9, guiGraphics);
     }
     //?}
 
