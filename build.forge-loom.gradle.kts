@@ -23,10 +23,10 @@ loom {
         // MixinConfigs in the manifest, and --mixin.config in dev runs
         t.mixinConfig?.let { mixinConfig(it) }
     }
-    // the playtest checks (src/playtest) are part of the mod in dev runs
+    // the playtest checks (src/playtest) are part of the mod in dev runs. In Loom's own "main" group: with a second group
+    // Forge finds the mod twice and may take the one without them
     mods {
-        register(t.modId) {
-            sourceSet(sourceSets["main"])
+        maybeCreate("main").apply {
             t.playtestSources?.let { sourceSet(it) }
         }
     }

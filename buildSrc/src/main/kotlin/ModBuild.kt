@@ -342,7 +342,8 @@ class ModTarget(val project: Project, val mc: String, val loader: String) {
             // the access widener goes in as this target needs it (ModTarget.accessWidener), never as it is written
             if (accessWidenerSource != null) exclude { it.name == "$modId.accesswidener" && it.file != accessWidener }
             inputs.property("accessWidener", accessWidener?.readText() ?: "")
-            if (loader == "fabric" && accessWidener != null) {
+            // (Architectury Loom, Forge 1.16.5, turns the one in the jar into the access transformer)
+            if ((loader == "fabric" || project.hasProperty("loom.platform")) && accessWidener != null) {
                 from(accessWidener.parentFile)
                 filesMatching("fabric.mod.json") {
                     filter { it.replace("\"mixins\":", "\"accessWidener\": \"$modId.accesswidener\", \"mixins\":") }
@@ -629,7 +630,9 @@ object PlaytestMods {
         val api = if (loader == "fabric") fabricApi[mc]?.let { "maven.modrinth:fabric-api:$it" } else null
         return listOfNotNull("maven.modrinth:spark:$version", api)
     }
-    fun sodium(mc: String, loader: String): List<String> = sodium["$mc-$loader"].orEmpty().map { "maven.modrinth:$it" }
+    // with Fabric API: the piece of it in these old Sodium versions is too old for ModernFix
+    fun sodium(mc: String, loader: String): List<String> = (sodium["$mc-$loader"].orEmpty() +
+        (if (loader == "fabric") listOfNotNull(fabricApi[mc]?.let { "fabric-api:$it" }) else emptyList())).map { "maven.modrinth:$it" }
 }
 
 /** The newest entry of a CHANGELOG.md: the lines under its first `## ` heading, up to the next one. */
