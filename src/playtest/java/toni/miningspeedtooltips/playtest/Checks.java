@@ -41,10 +41,10 @@ public final class Checks implements CheckSet {
             return ol1v3.comparator.api.Checks.result(ok, stack + ": speed " + speed + ", tooltip says " + shown);
         });
 
-        //? if forge || neoforge && <26.1 {
+        //? if forge {
         /*// quark_row: opens a screen with the tooltips of the held tool, a better and a worse one and a sword; with Quark
         // installed the speed is no text line
         ol1v3.comparator.api.Checks.register("quark_row", () -> QuarkChecks.row());
-        *///?}
+*///?}
     }
 }

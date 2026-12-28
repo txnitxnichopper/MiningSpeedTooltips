@@ -1,6 +1,6 @@
 package toni.miningspeedtooltips.playtest;
 
-//? if forge || neoforge && <26.1 {
+//? if forge {
 /*import toni.miningspeedtooltips.MiningSpeed;
 import toni.miningspeedtooltips.platform.Platform;
 
@@ -12,7 +12,7 @@ final class QuarkChecks {
             new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
         minecraft.setScreen(new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("Quark")) {
             @Override
-            public void render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+            public void render(toni.miningspeedtooltips.legacy.GuiGraphics graphics, int mouseX, int mouseY, float partial) {
                 for (int i = 0; i < stacks.size(); i++)
                     graphics.renderTooltip(font, stacks.get(i), 20, 30 + i * 50);
             }
@@ -23,13 +23,6 @@ final class QuarkChecks {
         org.violetmoon.quark.content.client.module.ImprovedTooltipsModule.staticEnabled = false;
         line |= quarkLine(stacks.get(0));
         org.violetmoon.quark.content.client.module.ImprovedTooltipsModule.staticEnabled = before;
-        //? if >=1.21 {
-        // hidden attributes: Quark's row has no height, the text line stays beside it
-        var hidden = stacks.get(1).copy();
-        hidden.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, hidden.getAttributeModifiers().withTooltip(false));
-        if (!quarkLine(hidden))
-            return ol1v3.comparator.api.Checks.result(false, "hidden attributes: no text line");
-        //?}
         return ol1v3.comparator.api.Checks.result(Platform.get().isModLoaded("quark") && !line, line ? "still a text line" : "no text line");
     }
 

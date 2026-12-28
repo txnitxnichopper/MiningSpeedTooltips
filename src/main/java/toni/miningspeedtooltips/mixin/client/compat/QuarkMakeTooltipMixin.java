@@ -1,6 +1,6 @@
 package toni.miningspeedtooltips.mixin.client.compat;
 
-//? if forge || neoforge && <26.1 {
+//? if forge {
 /*import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;

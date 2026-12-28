@@ -1,29 +1,37 @@
-// Fabric on Minecraft 26.x: unobfuscated game, so no mappings and no remapping (Loom "no-remap").
+// Forge 1.16.5 with Architectury Loom (ModDevGradle Legacy starts at 1.17): developed against Mojang names, shipped
+// remapped to SRG (remapJar) with a mixin refmap, and downgraded to Java 8 (ModTarget.downgradeJava).
+// versions/<target>/gradle.properties needs loom.platform=forge.
 plugins {
-    id("net.fabricmc.fabric-loom")
+    id("dev.architectury.loom-remap")
     id("dev.kikugie.fletching-table.mixin")
 }
 
-val t = ModTarget(project, stonecutter.current.version, "fabric")
+val t = ModTarget(project, stonecutter.current.version, "forge")
 t.configureCommon()
 
 dependencies {
     minecraft("com.mojang:minecraft:${t.mc}")
-    implementation("net.fabricmc:fabric-loader:${t.prop("deps.fabric_loader")}")
+    mappings(loom.officialMojangMappings())
+    "forge"("net.minecraftforge:forge:${t.mc}-${t.prop("deps.forge")}")
 }
 
 loom {
-    // src/main/resources/<mod id>.accesswidener, when the mod has one (ModTarget.accessWidener)
+    // src/main/resources/<mod id>.accesswidener becomes META-INF/accesstransformer.cfg with SRG names
     t.accessWidener?.let { accessWidenerPath.set(it) }
+    forge {
+        convertAccessWideners = t.accessWidener != null
+        // MixinConfigs in the manifest, and --mixin.config in dev runs
+        t.mixinConfig?.let { mixinConfig(it) }
+    }
     // the playtest checks (src/playtest) are part of the mod in dev runs
-    t.playtestSources?.let { playtest ->
-        mods {
-            register(t.modId) {
-                sourceSet(sourceSets["main"])
-                sourceSet(playtest)
-            }
+    mods {
+        register(t.modId) {
+            sourceSet(sourceSets["main"])
+            t.playtestSources?.let { sourceSet(it) }
         }
     }
+    mixin.useLegacyMixinAp = true
+    mixin.defaultRefmapName = "${t.modId}.refmap.json"
     runs {
         named("client") {
             client()
@@ -53,4 +61,5 @@ t.mixinPackage?.let {
     }
 }
 
+t.downgradeJava()
 t.applyModHook()

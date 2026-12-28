@@ -1,22 +1,18 @@
 package toni.miningspeedtooltips.compat;
 
-//? if forge || neoforge && <26.1 {
+//? if forge {
 /*import com.mojang.datafixers.util.Either;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import toni.miningspeedtooltips.legacy.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-//? if forge {
 import org.violetmoon.quark.base.QuarkClient;
-//?} else {
-import org.violetmoon.quark.catnip.animation.AnimationTickHolder;
-//?}
 import org.violetmoon.quark.content.client.module.ImprovedTooltipsModule;
 import org.violetmoon.quark.content.client.tooltip.AttributeTooltips;
 import toni.miningspeedtooltips.MiningSpeed;
@@ -36,19 +32,11 @@ public class QuarkCompat {
 
     // Quark also adds its row to items that hide their attributes, but gives it no height there: the text line stays.
     private static boolean hasRoom(ItemStack stack) {
-        //? if >=1.21 {
-        return stack.getAttributeModifiers().showInTooltip();
-        //?} else {
         return true;
-        //?}
     }
 
     private static float ticks() {
-        //? if forge {
         return QuarkClient.ticker.total;
-        //?} else {
-        return AnimationTickHolder.getTicks(true);
-        //?}
     }
 
     public static void onTooltip(ItemStack stack, Font font, int x, int y, GuiGraphics graphics) {
