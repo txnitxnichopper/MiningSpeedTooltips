@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3 for older versions
+
+- Port to 1.19.2, 1.18.2 and 1.16.5
+
 ## 2.0.3
 
 - With Quark, the mining speed text is now removed whenever Quark's icons are shown, whatever Quark's settings say
